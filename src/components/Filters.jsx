@@ -7,7 +7,7 @@ import FormSelect from "./FormSelect";
 
 export default function Filters() {
         const { query, meta } = useLoaderData();
-        const { search, category, company, sort, price, shipping } = query;
+        const { search, category, company, order, price, shipping } = query;
 
         return (
                 <Form className="bg-base-200 rounded-md px-8 py-4 grid gap-x-4 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center">
@@ -40,8 +40,8 @@ export default function Filters() {
                         <FormSelect
                                 label="Sort by"
                                 name="order"
-                                options={["a-z ", "z-a", "high", "low"]}
-                                defaultValue={sort}
+                                options={["a-z", "z-a", "high", "low"]}
+                                defaultValue={order}
                         />
 
                         {/* Price */}

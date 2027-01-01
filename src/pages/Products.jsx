@@ -16,7 +16,7 @@ export default function Products() {
 }
 
 const allProductsQuery = (queryParams) => {
-        const { search, category, company, sort, price, shipping, page } = queryParams;
+        const { search, category, company, order, price, shipping, page } = queryParams;
 
         return {
                 queryKey: [
@@ -24,7 +24,7 @@ const allProductsQuery = (queryParams) => {
                         search ?? "",
                         category ?? "all",
                         company ?? "all",
-                        sort ?? "a-z",
+                        order ?? "a-z",
                         price ?? 100000,
                         shipping ?? false,
                         page ?? 1,
@@ -41,13 +41,6 @@ export const loader =
         async ({ request }) => {
                 const params = new URL(request.url).searchParams;
                 const query = Object.fromEntries(params.entries());
-
-                // const search = params.get("search") || "";
-                // const category = params.get("category") || "";
-                // const shipping = params.get("shipping") || "";
-                // const price = params.get("price") || "";
-                // const sort = params.get("sort") || "";
-                // const page = params.get("page") || 1;
 
                 const response = await queryClient.ensureQueryData(allProductsQuery(query));
                 const products = response.data.data;
